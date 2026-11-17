@@ -29,6 +29,8 @@ In other words, any rules imposed on transaction selection/ordering by miners no
 
 Mining servers MUST assign a unique subset of the search space to each mining device, otherwise the mining devices will waste energy with overlapping search.
 
+A server MUST choose `extranonce_prefix` values, and assign search spaces, in a way that makes it infeasible for a client to be assigned a space it has already searched, even in part, whether by predicting the assignment or by opening channels repeatedly.
+
 This protocol explicitly expects that upstream server software is able to manage the size of the hashing space correctly for its clients and can provide new and unique Jobs quickly enough, based on the hashpower of each client.
 
 The protocol defines two main types of Jobs: **Standard Job** and **Extended Job**.
@@ -374,6 +376,8 @@ Please note that `new_submits_accepted_count` and `new_shares_sum` carry meaning
 An error is immediately submitted for every incorrect submit attempt.
 In case the server is not able to immediately validate the submission, the error is sent as soon as the result is known.
 This delayed validation can occur when a miner gets faster updates about a new prevhash than the server does (see `SetNewPrevHash` message for details).
+
+A server MUST respond with `SubmitShares.Error` to a share that results in the same block header as a share already accepted on any channel, open or closed, of this server or of any other server whose accepted shares are accounted together with its own (e.g. the servers of one pool).
 
 | Field Name      | Data Type | Description                                                 |
 | --------------- | --------- | ----------------------------------------------------------- |
