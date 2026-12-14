@@ -46,6 +46,8 @@ The SRI project follows an open contributor model, where anyone is welcome to co
 
 3. **Make Your Changes**
 
+    If the change touches the specification (including extensions), add an entry to [`CHANGELOG.md`](./CHANGELOG.md), following the format described there.
+
 4. **Commit Your Changes**
 
     These guidelines should be kept in mind:
