@@ -18,4 +18,4 @@ Changes merged before this file was created are not listed here. They are availa
 
 ## Stratum V2 spec version 2
 
-No entries yet.
+- 2026-12-15 [#260](https://github.com/stratum-mining/sv2-spec/pull/260) (`soft-breaking`): a server rejects shares it has already accepted, and does not assign a client a search space it has already searched.
