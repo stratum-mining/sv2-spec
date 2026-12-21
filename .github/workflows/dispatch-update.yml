@@ -1,9 +1,12 @@
 name: Dispatch update
 on:
-  - push
-  - workflow_dispatch
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 jobs:
   dispatch:
+    if: github.repository == 'stratum-mining/sv2-spec'
     runs-on: ubuntu-latest
     steps:
       - name: Push to repo
