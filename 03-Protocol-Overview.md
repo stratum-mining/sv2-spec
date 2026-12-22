@@ -150,7 +150,7 @@ After receiving a request to reconnect, the downstream node MUST run the handsha
 Protocol extensions may be defined by using a non-0 `extension_type` field in the message header (not including the `channel_msg` bit).
 The value used MUST either be in the range `0x4000` - `0x7fff` (inclusive, i.e. have the second-to-most-significant-bit set) denoting an "experimental" extension and not be present in production equipment, or have been allocated for the purpose at [http://stratumprotocol.org](http://stratumprotocol.org).
 While extensions SHOULD have a specification written describing their full functionality, `extension_type` allocations MAY also be requested for vendor-specific proprietary extensions to be used in production hardware.
-This is done by sending an email with a brief description of the intended use case to the Bitcoin Protocol Development List and extensions@stratumprotocol.org.
+This is done by sending an email with a brief description of the intended use case to the Bitcoin Protocol Development List and stratumv2@gmail.com.
 (Note that these contacts may change in the future, please check the latest version of this document prior to sending such a request.)
 
 ### 3.4.1 Extension Type Field Usage
