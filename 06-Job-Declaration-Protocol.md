@@ -121,8 +121,11 @@ Rate limited to a rather slow rate and only available on connections where this 
 
 | Field Name      | Data Type | Description                                                                                                                                                                                                                        |
 | --------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| user_identifier | STR0_255  | Opaque byte sequence used by the pool to identify/authenticate the client, e.g. "username". Its content is not interpreted by the protocol; the pool MAY impose additional restrictions.            |
+| user_identity   | STR0_255  | Opaque byte sequence used by the pool to identify/authenticate the client, e.g. "username". Its content is not interpreted by the protocol; the pool MAY impose additional restrictions.            |
+| password        | OPTION[STR0_255] | Secret presented by the client to authenticate `user_identity`, as in [`OpenStandardMiningChannel`](./05-Mining-Protocol.md#532-openstandardminingchannel-client---server). |
 | request_id      | U32       | Unique identifier for pairing the response                                                                                                                                                                                         |
+
+A JDS MAY require a `password` for a `user_identity`. If it does and `password` is empty or wrong, the JDS MUST NOT respond with `AllocateMiningJobToken.Success`.
 
 ### 6.4.3 `AllocateMiningJobToken.Success` (Server -> Client)
 

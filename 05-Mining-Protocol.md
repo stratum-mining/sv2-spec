@@ -227,8 +227,17 @@ Clients must also communicate information about their hashing power in order to 
 | ----------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | request_id        | U32       | Client-specified identifier for matching responses from upstream server. The value MUST be connection-wide unique and is not interpreted by the server.                                                                                                                                                                      |
 | user_identity     | STR0_255  | Opaque byte sequence used by the server to identify/authenticate the client, e.g. "username.worker1". Its content is not interpreted by the protocol; the server (e.g. a pool) MAY impose additional restrictions.                                                                            |
+| password          | OPTION[STR0_255] | Secret presented by the client to authenticate `user_identity`. Empty if the client has no password; a zero-length value is equivalent to an empty one. Its content is not interpreted by the protocol. |
 | nominal_hash_rate | F32       | [h/s] Expected hashrate of the device (or cumulative hashrate on the channel if multiple devices are connected downstream) in h/s. Depending on server's target setting policy, this value can be used for setting a reasonable target for the channel. Proxy MUST send 0.0f when there are no mining devices connected yet. |
 | max_target        | U256      | Maximum target which can be accepted by the connected device or devices. Server MUST accept the target or respond by sending OpenMiningChannel.Error message.                                                                                                                                                                |
+
+A server MAY require a `password` for a `user_identity`. If it does and `password` is empty or wrong, the server MUST respond with `OpenMiningChannel.Error`. If it does not, the server ignores `password`.
+
+A server that requires a `password` SHOULD respond to an unknown `user_identity` with the same `error_code` as to a wrong `password`, so that the response does not reveal which `user_identity` values exist.
+
+A proxy that passes a client's `user_identity` on to its own server passes that client's `password` with it.
+
+Implementations SHOULD NOT log or display `password`.
 
 ### 5.3.3 `OpenStandardMiningChannel.Success` (Server -> Client)
 
